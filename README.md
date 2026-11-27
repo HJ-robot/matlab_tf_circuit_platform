@@ -118,12 +118,4 @@ sin(2*t)       exp(-2*t)      1-exp(-t)      u(t)      % 阶跃，等价 1(t)
 - 元件取 E12 标称值会带来零点几 dB 的幅频偏差，属正常工程误差，界面会直接给出偏差数值。
 - ⑧ 页的 `r(t)` 是整体时域函数，不支持分段写法（如"前 2 s 为 1、之后为 0"）；需要分段可用 `heaviside(t)-heaviside(t-2)` 组合，或自行在命令行用 `lsim` 仿真。
 
-## 9. 封装与分发（源码不可见）
-
-源码目录保持随时可改；分发版本由 `pack_release` 自动生成：
-
-1. 在 `matlab_tf_circuit_platform` 目录执行 `pack_release`。
-2. 得到 `release\`（`run_platform.p / SysPlatform.p / SysEngine.p / CircuitSynth.p / tf_parse.p / demo_script.p`，**已删除全部 .m**）与 `matlab_tf_circuit_platform_pcode.zip`（约 1.5 MB，含 `使用说明.txt`、`README.md`、`screenshots\`）。
-3. 对方解压后 `addpath('<解压目录>')` 再 `run_platform` 即可用，但看不到任何函数体。
-
-**限制**：P-code 是加密的已编译形式，运行仍需目标机装 MATLAB（需 Control System Toolbox），且由 R2025b 生成，建议目标机同版本或更新。要做成"不装 MATLAB 也能双击运行"的独立 exe，必须用 MATLAB Compiler 生成并附带 MATLAB Runtime；本机 `license('checkout','MATLAB_Compiler')` 返回 0（Error 5），该路线当前不可用。
+标机同版本或更新。要做成"不装 MATLAB 也能双击运行"的独立 exe，必须用 MATLAB Compiler 生成并附带 MATLAB Runtime；本机 `license('checkout','MATLAB_Compiler')` 返回 0（Error 5），该路线当前不可用。
